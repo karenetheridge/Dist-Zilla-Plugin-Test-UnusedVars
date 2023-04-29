@@ -2,7 +2,8 @@
 /.build/
 !/.gitignore
 /.latest
-Dist-Zilla-Plugin-Test-UnusedVars-*/
-Dist-Zilla-Plugin-UnusedVarsTests-*.tar.gz
-Dist-Zilla-Plugin-UnusedVarsTests-*/
-Dist-Zilla-Plugin-Test-UnusedVars-*.tar.gz
+/Dist-Zilla-Plugin-UnusedVarsTests-*/
+/Dist-Zilla-Plugin-UnusedVarsTests-*.tar.gz
+/Dist-Zilla-Plugin-Test-UnusedVars-*/
+/Dist-Zilla-Plugin-Test-UnusedVars-*.tar.gz
+/TODO
