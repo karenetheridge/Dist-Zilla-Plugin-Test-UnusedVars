@@ -1,5 +1,7 @@
 Revision history for Dist-Zilla-Plugin-Test-UnusedVars
 
+{{$NEXT}}
+
 2.001000  2023-04-29 15:23:20Z
   - use the 'deprecated' warning category to issue the warning in
     [UnusedVarsTests]

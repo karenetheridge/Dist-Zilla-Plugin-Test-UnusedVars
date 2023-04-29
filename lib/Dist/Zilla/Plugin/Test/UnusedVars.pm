@@ -4,7 +4,7 @@ use warnings;
 package Dist::Zilla::Plugin::Test::UnusedVars;
 # ABSTRACT: Release tests for unused variables
 
-our $VERSION = '2.001000';
+our $VERSION = '2.001001';
 
 use Path::Tiny;
 use Moose;
