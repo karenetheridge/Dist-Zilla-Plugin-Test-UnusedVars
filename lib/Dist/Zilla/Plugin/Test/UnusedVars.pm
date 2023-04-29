@@ -39,7 +39,7 @@ sub gather_files {
                 {
                     has_files => $self->has_files,
                     files => ($self->has_files
-                        ? [ map { path($_)->relative('lib')->stringify } @{ $self->files } ]
+                        ? [ map path($_)->relative('lib')->stringify, @{ $self->files } ]
                         : []
                     ),
                 }
@@ -90,7 +90,7 @@ SKIP: {
 {{
 $has_files
     ? 'my @files = (' . "\n"
-        . join(",\n", map { q{    '} . $_ . q{'} } map { s{'}{\\'}g; $_ } @files)
+        . join(",\n", map q{    '}.$_.q{'}, map { s{'}{\\'}g; $_ } @files)
         . "\n" . ');' . "\n"
         . 'vars_ok($_) for @files;'
     : 'all_vars_ok();'
