@@ -15,6 +15,7 @@ use namespace::autoclean;
 with qw(
     Dist::Zilla::Role::FileGatherer
     Dist::Zilla::Role::TextTemplate
+    Dist::Zilla::Role::PrereqSource
 );
 
 has files => (
@@ -48,12 +49,24 @@ sub gather_files {
     );
 };
 
+sub register_prereqs {
+    my $self = shift;
+
+    $self->zilla->register_prereqs(
+        {
+            phase => 'develop',
+            type  => 'requires',
+        },
+        'Test::Vars' => 0,
+    );
+}
+
 __PACKAGE__->meta->make_immutable;
 1;
 
 =pod
 
-=for Pod::Coverage mvp_multivalue_args mvp_aliases gather_files
+=for Pod::Coverage mvp_multivalue_args mvp_aliases gather_files register_prereqs
 
 =head1 SYNOPSIS
 
@@ -79,14 +92,9 @@ following file:
 __DATA__
 ___[ xt/release/unused-vars.t ]___
 use Test::More 0.96 tests => 1;
-eval { require Test::Vars };
+use Test::Vars;
 
-SKIP: {
-    skip 1 => 'Test::Vars required for testing for unused vars'
-        if $@;
-    Test::Vars->import;
-
-    subtest 'unused vars' => sub {
+subtest 'unused vars' => sub {
 {{
 $has_files
     ? 'my @files = (' . "\n"
@@ -95,5 +103,4 @@ $has_files
         . 'vars_ok($_) for @files;'
     : 'all_vars_ok();'
 }}
-    };
 };
