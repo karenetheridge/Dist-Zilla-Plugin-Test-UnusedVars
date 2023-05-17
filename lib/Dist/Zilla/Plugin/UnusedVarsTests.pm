@@ -4,7 +4,7 @@ use warnings;
 package Dist::Zilla::Plugin::UnusedVarsTests;
 # ABSTRACT: (DEPRECATED) Release tests for unused variables
 
-our $VERSION = '2.001001';
+our $VERSION = '2.001002';
 
 use Moose;
 use namespace::autoclean;
