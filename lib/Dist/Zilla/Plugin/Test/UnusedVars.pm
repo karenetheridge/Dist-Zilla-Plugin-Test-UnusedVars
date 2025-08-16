@@ -42,7 +42,7 @@ sub gather_files {
         Dist::Zilla::File::InMemory->new({
             name    => $file,
             content => $self->fill_in_string(
-                ${ $self->section_data($file) },
+                ${ $self->section_data('__TEST__') },
                 {
                     has_files => $self->has_files,
                     files => ($self->has_files
@@ -96,7 +96,7 @@ following file:
 =cut
 
 __DATA__
-___[ xt/release/unused-vars.t ]___
+___[ __TEST__ ]___
 use Test::More 0.96 tests => 1;
 use Test::Vars;
 
