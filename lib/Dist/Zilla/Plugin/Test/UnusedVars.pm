@@ -83,6 +83,7 @@ In your F<dist.ini>:
 Or, give a list of files to test:
 
     [Test::UnusedVars]
+    filename = xt/release/unused-vars.t
     file = lib/My/Module.pm
     file = bin/verify-this
 
