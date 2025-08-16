@@ -24,12 +24,18 @@ has files => (
     predicate => 'has_files',
 );
 
+has test_filename => (
+    is      => 'ro',
+    isa     => 'Str',
+    default => 'xt/release/unused-vars.t',
+);
+
 sub mvp_multivalue_args { return qw/ files / }
 sub mvp_aliases { return { file => 'files' } }
 
 sub gather_files {
     my $self = shift;
-    my $file = 'xt/release/unused-vars.t';
+    my $file = $self->test_filename;
 
     require Dist::Zilla::File::InMemory;
     $self->add_file(
