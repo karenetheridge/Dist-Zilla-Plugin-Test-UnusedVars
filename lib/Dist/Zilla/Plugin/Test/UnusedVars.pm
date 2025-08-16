@@ -31,7 +31,7 @@ has test_filename => (
 );
 
 sub mvp_multivalue_args { return qw/ files / }
-sub mvp_aliases { return { file => 'files' } }
+sub mvp_aliases { return { file => 'files', filename => 'test_filename' } }
 
 sub gather_files {
     my $self = shift;

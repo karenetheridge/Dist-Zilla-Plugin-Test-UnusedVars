@@ -9,7 +9,7 @@ my $tzil = Builder->from_config(
     {
         add_files => {
             'source/dist.ini' => simple_ini(
-                ( 'GatherDir', [ 'Test::UnusedVars', { test_filename => 'xt/author/unused-vars.t' } ] )
+                ( 'GatherDir', [ 'Test::UnusedVars', { filename => 'xt/author/unused-vars.t' } ] )
             ),
         },
     },
