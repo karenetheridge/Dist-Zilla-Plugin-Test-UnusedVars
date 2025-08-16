@@ -24,19 +24,25 @@ has files => (
     predicate => 'has_files',
 );
 
+has test_filename => (
+    is      => 'ro',
+    isa     => 'Str',
+    default => 'xt/release/unused-vars.t',
+);
+
 sub mvp_multivalue_args { return qw/ files / }
-sub mvp_aliases { return { file => 'files' } }
+sub mvp_aliases { return { file => 'files', filename => 'test_filename' } }
 
 sub gather_files {
     my $self = shift;
-    my $file = 'xt/release/unused-vars.t';
+    my $file = $self->test_filename;
 
     require Dist::Zilla::File::InMemory;
     $self->add_file(
         Dist::Zilla::File::InMemory->new({
             name    => $file,
             content => $self->fill_in_string(
-                ${ $self->section_data($file) },
+                ${ $self->section_data('__TEST__') },
                 {
                     has_files => $self->has_files,
                     files => ($self->has_files
@@ -77,6 +83,7 @@ In your F<dist.ini>:
 Or, give a list of files to test:
 
     [Test::UnusedVars]
+    filename = xt/release/unused-vars.t
     file = lib/My/Module.pm
     file = bin/verify-this
 
@@ -90,7 +97,7 @@ following file:
 =cut
 
 __DATA__
-___[ xt/release/unused-vars.t ]___
+___[ __TEST__ ]___
 use Test::More 0.96 tests => 1;
 use Test::Vars;
 
